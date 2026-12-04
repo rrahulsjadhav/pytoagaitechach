@@ -1,0 +1,15 @@
+{
+  "input_rows": 1204,
+  "accepted_before_deduplication": 1161,
+  "rejected_rows": 43,
+  "duplicates_removed": 23,
+  "output_rows": 1138,
+  "rejected_by_reason": {
+    "closed_before_created": 4,
+    "invalid_created_at": 9,
+    "invalid_id": 5,
+    "missing_title": 12,
+    "title_too_short": 6,
+    "unknown_customer": 7
+  }
+}

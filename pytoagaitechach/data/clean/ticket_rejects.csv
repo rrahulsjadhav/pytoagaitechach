@@ -1,0 +1,44 @@
+source_row,id,title,priority,category,created_at,closed_at,customer_id,tags,reject_reasons
+9,1677,Printer offline, HIGH ,software,,2026-08-28 10:00:00,C-049,wifi; mfa; laptop,invalid_created_at
+25,1891,ok,urgent,billing,2026-08-11T13:00:00Z,2026-08-12 13:00:00,C-003,teams; invoice,title_too_short
+58,2108,, HIGH ,software,2026/02/21 00:00,,C-002,refund,missing_title
+74,1447,VPN drops every hour,medium,identity,2026-05-22T20:00:00Z,2026-05-27 20:00:00,C-999,refund; wifi; teams,unknown_customer
+90,1222,Teams crashes on start,hi,hardware,2026-06-12 07:00:00,2020-01-01 00:00:00,C-050,sso,closed_before_created
+133,1882,Printer offline,Low,hardware,31/02/2026,2026-06-07 05:00:00,C-024,outlook; printer,invalid_created_at
+148,1446,VPN drops every hour,high,billing,not a date,,C-035,mfa; refund; sso,invalid_created_at
+162,2028,Laptop fan noise, HIGH ,hardware,2026-04-22 08:00:00,,C-999,teams; refund; invoice,unknown_customer
+178,1850,,hi,billing,2026-04-28,,C-046,invoice; teams; wifi,missing_title
+272,2003,,med,hardware,2026/08/05 00:00,2026-08-07 00:00:00,C-033,outlook,missing_title
+284,1173,Laptop fan noise,med,network,2026-10-10,,C-999,mfa; refund; sso,unknown_customer
+286,1033,ok,hi,network,2026/05/21 20:00,2026-05-23 20:00:00,C-057,sso; mfa,title_too_short
+289,1688,Refund not received,urgent,hardware,2026-10-11 06:00:00,,C-999,teams; laptop,unknown_customer
+360,1282,ok,medium,network,2026-05-17 05:00:00,2026-05-20 05:00:00,C-045,mfa; refund; laptop,title_too_short
+361,1897,Printer offline, low,network,not a date,,C-044,teams; outlook; wifi,invalid_created_at
+397,1505,ok, HIGH ,identity,2026-02-11,2026-02-16 03:00:00,C-027,mfa; teams; outlook,title_too_short
+404,1744a,MFA code not arriving, low,identity,2026-04-27T21:00:00Z,2026-04-29 21:00:00,C-015,mfa,invalid_id
+440,1809,,low,hardware,2026-06-12 22:00:00,,C-046,vpn; outlook; sso,missing_title
+487,1129,,medium,identity,2026-11-09 00:00:00,2026-11-18 00:00:00,C-002,sso,missing_title
+538,1487,,medium,hardware,2026-07-31,,C-040,invoice; teams,missing_title
+562,1728,Laptop fan noise, HIGH ,hardware,2026-06-15,2026-06-15 20:00:00,C-999,wifi; outlook; sso,unknown_customer
+578,1350,Invoice mismatch,High,network,31/02/2026,2026-08-12 08:00:00,C-015,laptop; refund; invoice,invalid_created_at
+593,1791,, low,software,2026-02-11 07:00:00,,C-020,mfa,missing_title
+595,1486,,high,hardware,2026-10-28 00:00:00,,C-058,printer,missing_title
+609,2004,, HIGH ,billing,2026-07-18T13:00:00Z,2026-07-18 13:00:00,C-030,wifi,missing_title
+648,1446,VPN drops every hour, low,billing,not a date,,C-035,mfa; refund; sso,invalid_created_at
+652,1306a,Refund not received,low,hardware,2026-11-08,2026-11-16 04:00:00,C-034,laptop; sso; teams,invalid_id
+664,1866,ok,Medium,hardware,2026/02/27 00:00,,C-042,teams; mfa; vpn,title_too_short
+674,1032,,Medium,network,2026-09-23T12:00:00Z,2026-09-24 12:00:00,C-043,wifi; sso,missing_title
+679,1980,Invoice mismatch,medium,billing,not a date,,C-049,invoice; wifi,invalid_created_at
+762,2036,Refund not received,low,network,2026-02-06,2026-02-12 23:00:00,C-999,sso,unknown_customer
+772,1953,MFA code not arriving,urgent,billing,2026/05/25 05:00,2020-01-01 00:00:00,C-015,printer; vpn,closed_before_created
+797,2027,Printer offline,Low,hardware,2025/12/31 03:00,2020-01-01 00:00:00,C-009,mfa,closed_before_created
+886,1008,Refund not received,Low,billing,2026-02-04 14:00:00,2026-02-09 14:00:00,C-999,laptop,unknown_customer
+948,1451,, HIGH ,identity,2026-04-27 03:00:00,,C-010,laptop; refund; outlook,missing_title
+960,1762,,med,billing,2026-05-19T20:00:00Z,2026-05-25 20:00:00,C-040,refund; sso,missing_title
+1040,1630,Teams crashes on start,Medium,software,2026/02/10 01:00,2020-01-01 00:00:00,C-033,mfa; invoice,closed_before_created
+1049,1520a,Laptop fan noise, HIGH ,identity,2026-04-10T17:00:00Z,2026-04-10 17:00:00,C-051,vpn; refund,invalid_id
+1083,1138,Printer offline,hi,hardware,,2026-05-06 01:00:00,C-028,outlook; sso; invoice,invalid_created_at
+1111,1331,ok,med,software,2026-09-10T00:00:00Z,,C-040,outlook; printer,title_too_short
+1113,1701a,MFA code not arriving, HIGH ,software,2026/03/17 09:00,2026-03-25 09:00:00,C-018,wifi; mfa,invalid_id
+1129,1564,Teams crashes on start, low,software,,2026-05-30 08:00:00,C-033,invoice,invalid_created_at
+1178,1002a,MFA code not arriving,high,software,2026-04-16 11:00:00,2026-04-17 11:00:00,C-015,teams; vpn; invoice,invalid_id

@@ -1,0 +1,24 @@
+source_row,id,title,priority,category,created_at,closed_at,customer_id,tags
+49,1726,Laptop fan noise,low,network,2026-01-06 03:00:00+00:00,2026-01-10 03:00:00+00:00,C-002,printer
+81,1135,VPN drops every hour,high,hardware,2026-08-13 15:00:00+00:00,,C-007,sso; refund
+113,1020,VPN drops every hour,high,hardware,2026-07-31 18:00:00+00:00,2026-08-05 18:00:00+00:00,C-017,teams
+116,1683,Teams crashes on start,high,hardware,2026-02-24 09:00:00+00:00,2026-02-27 09:00:00+00:00,C-007,printer; mfa
+134,1298,Teams crashes on start,high,software,2026-03-21 14:00:00+00:00,,C-049,laptop
+157,1265,Refund not received,high,identity,2026-06-22 00:00:00+00:00,2026-06-26 18:00:00+00:00,C-029,teams; printer
+198,1571,Refund not received,high,billing,2026-06-04 11:00:00+00:00,,C-021,sso
+229,1336,Invoice mismatch,high,hardware,2026-02-01 20:00:00+00:00,,C-043,printer
+326,1172,Invoice mismatch,high,network,2026-02-17 21:00:00+00:00,2026-02-24 21:00:00+00:00,C-001,wifi
+354,1217,VPN drops every hour,high,network,2026-09-23 00:00:00+00:00,2026-09-26 08:00:00+00:00,C-023,sso; wifi; vpn
+358,2087,Printer offline,high,billing,2026-04-04 13:00:00+00:00,2026-04-04 13:00:00+00:00,C-008,invoice; sso
+367,1633,Invoice mismatch,high,hardware,2026-08-26 19:00:00+00:00,2026-09-04 19:00:00+00:00,C-034,sso
+379,2018,Cannot reset password,high,software,2026-06-07 01:00:00+00:00,2026-06-13 01:00:00+00:00,C-013,outlook; teams; invoice
+414,1776,Invoice mismatch,high,software,2026-11-03 14:00:00+00:00,,C-005,wifi
+438,1247,MFA code not arriving,low,software,2026-05-20 13:00:00+00:00,2026-05-26 13:00:00+00:00,C-020,outlook; mfa
+495,1364,Cannot reset password,high,software,2026-05-07 05:00:00+00:00,2026-05-11 05:00:00+00:00,C-015,teams
+505,1921,Refund not received,low,network,2026-04-07 00:00:00+00:00,,C-055,vpn
+516,1170,Refund not received,low,software,2026-02-08 04:00:00+00:00,2026-02-08 04:00:00+00:00,C-053,invoice
+730,1503,Invoice mismatch,low,identity,2026-07-29 08:00:00+00:00,,C-038,wifi; refund; mfa
+738,1770,Printer offline,high,network,2026-02-25 10:00:00+00:00,2026-03-02 10:00:00+00:00,C-058,vpn; outlook
+754,1394,Laptop fan noise,high,identity,2026-02-04 01:00:00+00:00,2026-02-06 01:00:00+00:00,C-058,vpn; invoice
+903,1291,VPN drops every hour,high,billing,2026-06-06 06:00:00+00:00,2026-06-09 06:00:00+00:00,C-041,sso
+1143,1843,Laptop fan noise,medium,network,2026-08-20 00:00:00+00:00,2026-08-28 07:00:00+00:00,C-031,mfa; laptop; refund

@@ -1,0 +1,25 @@
+# Python environments and generated files
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.ruff_cache/
+**/build/
+**/dist/
+**/*.egg-info/
+
+# JavaScript dependencies and generated output
+**/node_modules/
+**/dist-ssr/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local development caches
+.ruff_cache/
+.pytest_cache/

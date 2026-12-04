@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "playground-documents": {
+      "type": "http",
+      "url": "http://localhost:8000/mcp",
+      "tools": ["*"]
+    }
+  }
+}

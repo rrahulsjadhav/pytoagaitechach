@@ -1,0 +1,10 @@
+2026-11-27 09:00:01 ERROR E_CONN Database connection timed out
+2026-11-27 09:01:14 ERROR E_AUTH Invalid API token
+2026-11-27 09:02:30 WARN Retry scheduled after transient failure
+2026-11-27 09:03:05 ERROR E_CONN Database connection timed out
+2026-11-27 09:04:42 INFO Health check completed
+2026-11-27 09:05:17 ERROR E_DISK Disk usage exceeded threshold
+2026-11-27 09:06:53 ERROR E_AUTH Invalid API token
+2026-11-27 09:07:21 ERROR E_CONN Database connection timed out
+2026-11-27 09:07:21 ERROR E_CONN Database connection timed out
+2026-11-27 09:08:49 ERROR E_QUEUE Message queue unavailable
