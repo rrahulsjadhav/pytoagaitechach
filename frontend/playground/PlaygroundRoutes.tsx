@@ -8,7 +8,6 @@ import {
   type ReactNode,
 } from 'react'
 import {
-  BrowserRouter,
   Link,
   Navigate,
   NavLink,
@@ -378,24 +377,22 @@ function NotFoundPage() {
   )
 }
 
-function PlaygroundRoutes() {
+export function PlaygroundRoutes() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route element={<HomePage />} index />
-            <Route element={<DocumentsPage />} path="documents" />
-            <Route element={<DocumentDetailPage />} path="documents/:id" />
-            <Route element={<SignInPage />} path="sign-in" />
-            <Route element={<RequireAuth />}>
-              <Route element={<LazyChatRoute />} path="chat" />
-            </Route>
-            <Route element={<NotFoundPage />} path="*" />
+    <AuthProvider>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route element={<HomePage />} index />
+          <Route element={<DocumentsPage />} path="documents" />
+          <Route element={<DocumentDetailPage />} path="documents/:id" />
+          <Route element={<SignInPage />} path="sign-in" />
+          <Route element={<RequireAuth />}>
+            <Route element={<LazyChatRoute />} path="chat" />
           </Route>
-        </Routes>
-      </AuthProvider>
-    </BrowserRouter>
+          <Route element={<NotFoundPage />} path="*" />
+        </Route>
+      </Routes>
+    </AuthProvider>
   )
 }
 

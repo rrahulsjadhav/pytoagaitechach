@@ -15,8 +15,29 @@ exercises.
 
 ## Run the playground
 
-Open three terminals at the repository root. Start the documents API in the
-first terminal:
+### With Docker
+
+From the repository root, build and start the frontend, documents API, and SSE
+service:
+
+```cmd
+docker compose up --build -d
+```
+
+Open the UI at `http://localhost:8080`, the API docs at
+`http://localhost:8100/docs`, and the SSE stream at `http://localhost:8101/stream`.
+The UI container proxies API and stream requests over the Compose network.
+Stop the containers with:
+
+```cmd
+docker compose down
+```
+
+View service logs with `docker compose logs -f`.
+
+### Run directly in CMD
+
+Open three terminals at the repository root. In the first:
 
 ```cmd
 cd backend
@@ -24,14 +45,14 @@ uv sync
 uv run uvicorn --app-dir playground documents_api:app --reload --port 8000
 ```
 
-Start the stream service in the second terminal:
+In the second terminal:
 
 ```cmd
 cd backend
 uv run uvicorn --app-dir playground stream_sse_demo:app --reload --port 8001
 ```
 
-Start the frontend in the third terminal:
+In the third terminal:
 
 ```cmd
 cd frontend
