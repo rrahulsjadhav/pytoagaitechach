@@ -1,0 +1,66 @@
+services:
+  api:
+    image: atlas-playground-backend:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command:
+      - uv
+      - run
+      - --no-sync
+      - uvicorn
+      - --app-dir
+      - playground
+      - documents_api:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+    ports:
+      - "8100:8000"
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/documents', timeout=2)"
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+  stream:
+    image: atlas-playground-backend:local
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command:
+      - uv
+      - run
+      - --no-sync
+      - uvicorn
+      - --app-dir
+      - playground
+      - stream_sse_demo:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8001"
+    ports:
+      - "8101:8001"
+    volumes:
+      - ./data:/app/data
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    depends_on:
+      api:
+        condition: service_healthy
+      stream:
+        condition: service_started
+    ports:
+      - "8080:80"

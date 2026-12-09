@@ -5,8 +5,22 @@ live in `playground/`; evolving Atlas UI code belongs in `src/`.
 
 ## Run locally
 
-Open separate terminals at the repository root. In the first terminal, start
-the documents API:
+### Docker
+
+From the repository root, build and start the full stack:
+
+```cmd
+docker compose up --build -d
+```
+
+The UI is at `http://localhost:8080`. It proxies `/api` to the documents API
+and `/stream` to the SSE service inside the Docker network. API docs are at
+`http://localhost:8100/docs`; the stream service is published on port 8101.
+Stop with `docker compose down`.
+
+### Local development
+
+Open separate terminals at the repository root. Start the documents API:
 
 ```cmd
 cd backend
@@ -14,7 +28,7 @@ uv sync
 uv run uvicorn --app-dir playground documents_api:app --reload --port 8000
 ```
 
-In a second terminal, start the SSE service for the streaming exercise:
+In another terminal, start the stream service:
 
 ```cmd
 cd backend
@@ -63,6 +77,14 @@ the DOM; use React DevTools Profiler to record render durations.
 ## Validate and build
 
 ```cmd
+npm.cmd test
+npm.cmd run test:coverage
 npm.cmd run lint
 npm.cmd run build
 ```
+
+Playground user-facing tests and MSW setup are in `playground/test/`. The
+coverage command enforces branch, function, line, and statement thresholds.
+Unhandled network requests fail tests so each exercised API/stream path must
+have an explicit MSW handler. The current thresholds are 30% branches, 40%
+functions, and 45% lines and statements.
