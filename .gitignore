@@ -23,3 +23,6 @@
 # Local development caches
 .ruff_cache/
 .pytest_cache/
+
+# Generated exercise output
+/data/calls.jsonl
