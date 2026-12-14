@@ -1,0 +1,39 @@
+{
+  "company": "Atlas IT Support",
+  "severity_levels": [
+    {
+      "name": "low",
+      "meaning": "A how-to question or minor issue with a workable alternative."
+    },
+    {
+      "name": "medium",
+      "meaning": "A single-user issue that blocks part of their work."
+    },
+    {
+      "name": "high",
+      "meaning": "A user or team is blocked from important work with no practical workaround."
+    },
+    {
+      "name": "urgent",
+      "meaning": "A widespread outage, active security incident, or major business-critical service failure."
+    }
+  ],
+  "teams": [
+    {
+      "name": "network",
+      "covers": "Connectivity, VPN, DNS, Wi-Fi, and network infrastructure."
+    },
+    {
+      "name": "identity",
+      "covers": "Authentication, accounts, access, passwords, and multi-factor authentication."
+    },
+    {
+      "name": "hardware",
+      "covers": "Physical devices, printers, peripherals, and device failures."
+    },
+    {
+      "name": "software",
+      "covers": "Applications, operating systems, and software configuration."
+    }
+  ]
+}
