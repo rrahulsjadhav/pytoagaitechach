@@ -26,3 +26,5 @@
 
 # Generated exercise output
 /data/calls.jsonl
+/data/embeddings/
+/data/chroma_day11_try3/
