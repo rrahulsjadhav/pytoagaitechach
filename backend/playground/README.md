@@ -185,3 +185,62 @@ Run the offline tests from `backend`:
 ```cmd
 uv run pytest tests\playground\test_day11_store_filter.py
 ```
+
+## Ticket RAG v2 with reranking
+
+`tickets_rag.py` loads every record from `data/tickets.csv` into a persistent
+Chroma vector store, embeds with normalized
+`sentence-transformers/all-MiniLM-L6-v2` vectors, and uses cosine similarity
+for candidate retrieval. It then reranks the top candidates with the Hugging
+Face `cross-encoder/ms-marco-MiniLM-L-6-v2` model before LangChain sends the
+selected tickets and query to the configured chat model. Answers are instructed
+to use ticket citations.
+
+Every runnable step has a descriptive trace name. The answer model is tagged
+`answer`, and the CLI uses `astream_events` to print only that model's tokens;
+retrieved sources are displayed separately after generation. A `CostLogger`
+appends one JSONL record per chat-model call, including model, tags, latency,
+and token usage when the provider supplies it. The default log is
+`data/tickets_rag_costs.jsonl`; use `--cost-log` to choose another path.
+The CLI also prints the runnable graph as Mermaid text. Add `--debug` to enable
+LangChain's execution debug trace for that run; the setting is restored after
+the request.
+
+Ticket IDs in the CSV are not unique, so vector IDs also include the CSV row
+number; no row is dropped. Missing titles are preserved as `(missing title)`.
+Customer identifiers are excluded from embedded text. The persistent index is
+cached under `data/chroma_tickets_rag/` and reused when the CSV contents and
+embedding model match. Pass `--rebuild-index` to force a fresh index.
+
+Install the requirements and set `ATLAS_LLM_API_KEY` in
+`backend/playground/.env`. The Hugging Face embedding and cross-encoder models
+are downloaded on first use. From the repository root, sync the backend
+environment and pass the question as a quoted command-line argument:
+
+```cmd
+uv sync --project backend
+cd backend\playground
+uv run --project .. python tickets_rag.py "How many tickets mention VPN?" --debug
+```
+
+The CLI loads dotenv values from `backend/playground/.env` and then
+`backend/.env` (existing process environment variables take precedence).
+For LangSmith traces, configure `LANGSMITH_TRACING=true`,
+`LANGSMITH_API_KEY`, and optionally `LANGSMITH_PROJECT` in either file or in
+the process environment. These are separate from the `ATLAS_LLM_*` settings
+used to call the model. At startup, the CLI prints whether tracing is enabled
+and the selected project, without displaying the API key. The `--debug` output
+is local LangChain logging; it does not confirm that a trace was uploaded.
+The offline test uses LangChain's `collect_runs` tracer to inspect the complete
+run tree without needing to send a request to LangSmith.
+
+Options include `--csv ..\..\data\clean\tickets.csv`, `--candidate-k 20`,
+`--top-k 5`, `--embedding-model sentence-transformers/all-MiniLM-L6-v2`, and
+`--reranker-model cross-encoder/ms-marco-MiniLM-L-6-v2`. The cost log can be
+redirected, for example, with `--cost-log ..\..\data\my_rag_calls.jsonl`.
+
+Run the offline tests from `backend`:
+
+```cmd
+uv run pytest tests\playground\test_tickets_rag.py
+```
