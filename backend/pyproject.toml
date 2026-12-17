@@ -23,6 +23,7 @@ dependencies = [
     "langchain-chroma>=1.0",
     "langchain-huggingface>=1.0",
     "langchain-openai>=1.0",
+    "langgraph>=1.0",
     "sentence-transformers>=5.0",
     "python-dotenv>=1.0",
 ]

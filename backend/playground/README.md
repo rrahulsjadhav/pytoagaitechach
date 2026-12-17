@@ -94,6 +94,52 @@ uv run --project .. python day10_triage_demo.py --version v2 --sample-size 5 --s
 uv run --project .. python day10_triage_demo.py --csv ..\..\data\tickets.csv --pool-size 1000
 ```
 
+## Day 14: hand-built agent and budget stop
+
+Set `ATLAS_LLM_API_KEY` in `backend/playground/.env` or `backend/.env`, then
+run the standalone OpenAI-SDK agent from the repository root:
+
+```cmd
+uv sync --project backend
+uv run --project backend python backend\playground\day14_handbuilt_agent.py
+```
+
+The default goal asks the agent to look up ticket `T-1042`, find the VPN fix
+and calculate the remaining SLA minutes. Its hand-written tool loop provides
+`calculator`, `search_kb` and `lookup_tickets`. The default one-call model
+budget requires a tool call, then stops before the next model call; it logs
+`stop_reason=budget_exceeded` and returns a fallback with any tool results
+already found. Run with a higher budget to let the model synthesize a final
+answer:
+
+```cmd
+uv run --project backend python backend\playground\day14_handbuilt_agent.py --max-model-calls 4
+```
+
+The run reason and partial tool results are appended to
+`data/day14_agent_runs.jsonl`. Pass a different goal, model, or log path with
+`"goal text"`, `--model`, and `--log-file`.
+
+### Day 14: LangGraph version
+
+This separate script builds an explicit `StateGraph` with `model`, `tools`, and
+`budget_stop` nodes. It uses LangGraph's `ToolNode` for tool execution and
+conditional graph edges for the model/tool loop and budget fallback:
+
+```cmd
+uv sync --project backend
+uv run --project backend python backend\playground\day14_langgraph_agent.py
+```
+
+The same default goal, tools, sample ticket/knowledge base, one-call budget,
+fallback, and dotenv locations are used. LangGraph runs are appended to
+`data/day14_langgraph_agent_runs.jsonl`. Increase the budget to allow another
+model call and a final response with:
+
+```cmd
+uv run --project backend python backend\playground\day14_langgraph_agent.py --max-model-calls 4
+```
+
 Run the offline tests from `backend`:
 
 ```cmd
