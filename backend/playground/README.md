@@ -140,10 +140,117 @@ model call and a final response with:
 uv run --project backend python backend\playground\day14_langgraph_agent.py --max-model-calls 4
 ```
 
+### Day 14: LangGraph human-in-the-loop ticket assistant
+
+This graph looks up a ticket, uses the `search_kb`, `lookup_tickets`, and
+`calculator` tools, then pauses at the `approve` node for a human review. An
+unknown ticket ID always pauses first and asks the human to provide a ticket
+record. The async SQLite checkpointer stores graph state in
+`data/day14_human_loop_checkpoints.sqlite`, so a later process can resume using
+the same thread ID.
+
+Start a run with a stable thread ID. A known ticket proceeds to answer review:
+
+```cmd
+uv sync --project backend
+uv run --project backend python backend\playground\day14_human_loop_agent.py --thread-id vpn-review-1 --ticket-id T-1042
+```
+
+Resume the pending answer review in a new invocation:
+
+```cmd
+uv run --project backend python backend\playground\day14_human_loop_agent.py --thread-id vpn-review-1 --feedback approve
+```
+
+For an unknown/random ticket, the first invocation pauses and prints the fields
+it needs. Supply those ticket details as JSON on the next invocation with the
+same thread ID:
+
+```cmd
+uv run --project backend python backend\playground\day14_human_loop_agent.py --thread-id random-ticket-1 --ticket-id T-9999
+uv run --project backend python backend\playground\day14_human_loop_agent.py --thread-id random-ticket-1 --feedback "{\"ticket_id\":\"T-9999\",\"title\":\"VPN drops every hour\",\"status\":\"open\",\"priority\":\"P2\",\"opened_min_ago\":200,\"sla_h\":8}"
+```
+
+In Windows PowerShell, quoting for native commands may strip the JSON quotes.
+The CLI accepts the resulting unquoted fields for this ticket schema, so the
+command above can be entered as shown. Keep the ticket fields in the displayed
+order.
+
+The graph then researches and drafts an answer, and pauses again for approval.
+Resume with `--feedback approve`, `--feedback reject`, or correction text; a
+correction is sent back through the agent for a revised draft. Use a new thread
+ID for a new conversation. To generate a browser-viewable graph without
+configuring a model key:
+
+```cmd
+uv run --project backend python backend\playground\day14_human_loop_agent.py --thread-id graph-only --show-graph
+```
+
+This writes `data/day14_human_loop_graph.html`. Open that file in a browser
+(internet access is needed to load Mermaid from its CDN). Choose a different
+output path with `--graph-output`:
+
+```cmd
+uv run --project backend python backend\playground\day14_human_loop_agent.py --thread-id graph-only --show-graph --graph-output data\agent-graph.html
+```
+
+The graph flow is:
+
+```mermaid
+flowchart TD
+    START --> lookup_record
+    lookup_record -- ticket found --> agent
+    lookup_record -- unknown ticket --> approve
+    agent -- tool calls --> tools
+    agent -- answer draft --> approve
+    tools -- continue --> agent
+    tools -- unknown ticket --> approve
+    approve -- human ticket data or revision --> agent
+    approve -- approved or rejected --> END
+```
+
+The run log is `data/day14_human_loop_runs.jsonl`. Checkpoint and run files are
+local generated data and should not be committed.
+
+## Atlas MCP ticket copilot
+
+The standalone terminal client discovers tools and the reusable prompt from an
+Atlas tracker MCP server over Streamable HTTP. It starts the local-files MCP
+server over stdio itself. The tracker server uses `data/tickets.csv` as its
+database and provides `get_ticket_status`, `create_ticket`, and
+`list_open_tickets`. Ticket status is derived from `closed_at`; rows with no
+closed timestamp are open. If IDs are duplicated in the CSV, the status tool
+returns every matching row.
+
+Start the tracker in one terminal from the repository root:
+
+```powershell
+uv sync --project backend
+uv run --project backend uvicorn --app-dir backend\playground atlas_mcp_servers:tracker_app --host 127.0.0.1 --port 8000
+```
+
+In another terminal, set `ATLAS_LLM_API_KEY` in `backend/playground/.env` or
+`backend/.env`, then give the copilot a goal:
+
+```powershell
+uv run --project backend python backend\playground\atlas_mcp_agent.py "Get status for ticket 1205"
+uv run --project backend python backend\playground\atlas_mcp_agent.py "Create a high priority hardware ticket for VPN disconnects"
+uv run --project backend python backend\playground\atlas_mcp_agent.py "List all open tickets"
+```
+
+The agent fetches the ticket tools from HTTP and file tools (`list_files`,
+`read_file`, `write_file`) from its stdio child server. File access is restricted
+to the configured root, which defaults to the repository's `data` directory.
+Use `--files-root` to select another directory, or set `ATLAS_FILES_ROOT`.
+The reusable `atlas_ticket_assistant` prompt is discovered from the tracker
+server and loaded for the current goal; the model selects the relevant tools.
+Terminal output streams as the model generates it. Set `ATLAS_TRACKER_MCP_URL`
+or pass `--tracker-url` if the server is hosted elsewhere.
+
 Run the offline tests from `backend`:
 
 ```cmd
-uv run pytest tests\playground\test_day10_triage_demo.py
+uv run pytest tests\playground\test_atlas_mcp_servers.py
 ```
 
 ## Day 11: embed and compare

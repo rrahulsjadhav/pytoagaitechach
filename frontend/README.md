@@ -61,6 +61,29 @@ Open routes directly, including `/documents`, `/documents/1`, and `/chat`.
 When signed out, `/chat` redirects to sign-in and returns after the fake sign-in.
 The Documents view includes query caching, creation, and the virtualized list.
 
+## Atlas MCP agent and inspector
+
+The `/atlas` playground route provides a streaming ticket-support agent and an
+MCP inspector for the Atlas tracker and local-files servers. Start the combined
+MCP and UI API service from the repository root:
+
+```powershell
+uv run --project backend uvicorn --app-dir backend\playground atlas_mcp_servers:tracker_app --host 127.0.0.1 --port 8000
+```
+
+Set `ATLAS_LLM_API_KEY` in `backend/playground/.env` or `backend/.env`, then
+start Vite in another terminal:
+
+```powershell
+cd frontend
+npm.cmd run dev
+```
+
+Open `/atlas` on the Vite URL. The inspector discovers tool schemas and the
+reusable ticket prompt, lets you invoke tools with JSON arguments, and shows
+recent calls made by the agent. The browser never receives the model API key.
+The tracker service also exposes its MCP endpoint at `http://127.0.0.1:8000/mcp`.
+
 ## Split and measure
 
 The Chat page is lazy-loaded and emitted as its own production chunk. Run the
