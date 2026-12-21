@@ -29,3 +29,5 @@
 /data/embeddings/
 /data/chroma_day11_try3/
 /data/chroma_tickets_rag/
+/data/day14_human_loop_checkpoints.sqlite*
+/data/day14_human_loop_graph.html

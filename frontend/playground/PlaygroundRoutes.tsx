@@ -26,6 +26,7 @@ import StreamIntoUiDemo from './StreamIntoUiDemo.tsx'
 import VirtualizedListDemo from './VirtualizedListDemo.tsx'
 
 const LazyChatPage = lazy(() => import('./ChatPage.tsx'))
+const LazyAtlasMcpPage = lazy(() => import('./AtlasMcpPage.tsx'))
 
 const TOKEN_STORAGE_KEY = 'atlas-playground-token'
 const DISPLAY_NAME_STORAGE_KEY = 'atlas-playground-display-name'
@@ -189,6 +190,7 @@ function Layout() {
         <div className="playground-nav-links">
           <NavLink end to="/">Home</NavLink>
           <NavLink to="/documents">Documents</NavLink>
+          <NavLink to="/atlas">Atlas MCP</NavLink>
           {token ? (
             <>
               <NavLink to="/chat">Chat</NavLink>
@@ -367,6 +369,20 @@ function LazyChatRoute() {
   )
 }
 
+function LazyAtlasMcpRoute() {
+  return (
+    <Suspense
+      fallback={
+        <main className="route-page" role="status">
+          Loading Atlas MCP workspace…
+        </main>
+      }
+    >
+      <LazyAtlasMcpPage />
+    </Suspense>
+  )
+}
+
 function NotFoundPage() {
   return (
     <main className="route-page">
@@ -383,6 +399,7 @@ export function PlaygroundRoutes() {
       <Routes>
         <Route element={<Layout />}>
           <Route element={<HomePage />} index />
+          <Route element={<LazyAtlasMcpRoute />} path="atlas" />
           <Route element={<DocumentsPage />} path="documents" />
           <Route element={<DocumentDetailPage />} path="documents/:id" />
           <Route element={<SignInPage />} path="sign-in" />

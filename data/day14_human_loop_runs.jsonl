@@ -1,0 +1,3 @@
+{"thread_id": "random-ticket-1", "ticket_id": "T-9999", "status": "paused", "reason": "Graph paused for human input.", "model_calls": 0}
+{"thread_id": "random-ticket-1", "ticket_id": "T-1042", "status": "paused", "reason": "Graph paused for human input.", "model_calls": 2}
+{"thread_id": "random-ticket-1", "ticket_id": "T-1042", "status": "approved", "reason": "approved", "model_calls": 2}
